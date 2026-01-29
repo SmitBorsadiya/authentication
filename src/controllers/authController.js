@@ -3,6 +3,7 @@ import { prismaClient } from "../config/prisma.js";
 import { loginSchema, userSchema } from "../schema/user.js";
 import { compare, hash } from "bcrypt";
 import { errorResponse, successResponse } from "../utils/response.js";
+import { logger } from "../utils/logger.js";
 
 /**
  * Register a new user
@@ -67,6 +68,7 @@ export const login = async (req, res) => {
 
         const { password, ...userWithoutPassword } = user;
 
+        logger.info("User logged in: ", { userId: user.id });
         return successResponse(res, 200, "User logged in successfully", { user: userWithoutPassword, token });
     } catch (error) {
         if (error.name === "ZodError") {
